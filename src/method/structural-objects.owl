@@ -1,0 +1,608 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:so="http://www.semanticweb.org/halushka/ontologies/2026/11/structuralObjects#"
+         xml:base="http://www.semanticweb.org/halushka/ontologies/2026/11/structuralObjects">
+
+<owl:Ontology rdf:about="http://www.semanticweb.org/halushka/ontologies/2026/11/structuralObjects">
+  <owl:imports rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology"/>
+  <rdfs:comment>Ontology O of the structural object recognition method: the part-whole structure, the layout intervals and the prompt words of eight classes of the semantic-PASCAL-Part dataset. It imports, unmodified, the ontology distributed with the dataset, which provides the classes of objects and parts, the properties hasParts and isPartOf and the cardinality of every part type. It adds the class Quadruped, one defined class for every pair of a whole and a part type that the method queries, the disjointness of these part types, the layout interval of a part type in the box of its whole, and the words that query the detector.</rdfs:comment>
+  <rdfs:comment>Imported file: semanticPASCALPartCardinalityAxioms.owl of https://github.com/ivanDonadello/semantic-PASCAL-Part at commit bb99a9dc875bcadd37b29a9fe581a6c442cfb31b, SHA-256 2daa29c91ccf0e5de521bfe44ce9ba92a56795ebbe8df3ceee1430d23fbbddbd.</rdfs:comment>
+</owl:Ontology>
+
+
+<!-- Properties -->
+
+<owl:AnnotationProperty rdf:about="#promptWord">
+  <rdfs:comment>The word that names the class in a text query to the open-vocabulary detector. A part is queried by the word of its whole followed by the word of the part, for example "dog head".</rdfs:comment>
+</owl:AnnotationProperty>
+
+<owl:DatatypeProperty rdf:about="#layoutIntervalStart">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range>
+    <rdfs:Datatype>
+      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+      <owl:withRestrictions rdf:parseType="Collection">
+        <rdf:Description>
+          <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</xsd:minInclusive>
+        </rdf:Description>
+        <rdf:Description>
+          <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</xsd:maxInclusive>
+        </rdf:Description>
+      </owl:withRestrictions>
+    </rdfs:Datatype>
+  </rdfs:range>
+  <rdfs:comment>Start of the layout interval: where the vertical interval typically occupied by parts of this type begins. The value is a fraction of the height of the bounding box of the whole, measured from its top edge. It is a prior of the part type, stated once on the class; it is not a measurement of an individual part.</rdfs:comment>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#layoutIntervalEnd">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:range>
+    <rdfs:Datatype>
+      <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+      <owl:withRestrictions rdf:parseType="Collection">
+        <rdf:Description>
+          <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</xsd:minInclusive>
+        </rdf:Description>
+        <rdf:Description>
+          <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</xsd:maxInclusive>
+        </rdf:Description>
+      </owl:withRestrictions>
+    </rdfs:Datatype>
+  </rdfs:range>
+  <rdfs:comment>End of the layout interval: where the vertical interval typically occupied by parts of this type ends. The value is a fraction of the height of the bounding box of the whole, measured from its top edge. It is a prior of the part type, stated once on the class; it is not a measurement of an individual part.</rdfs:comment>
+</owl:DatatypeProperty>
+
+
+<!-- Wholes: the quadruped template and the prompt words -->
+
+<owl:Class rdf:about="#Quadruped">
+  <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Animals"/>
+  <rdfs:comment>Animals that stand on four legs and share one layout template. The part classes and the layout intervals stated for a quadruped hold for each of its subclasses.</rdfs:comment>
+</owl:Class>
+
+<rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Animals">
+  <so:promptWord>animal</so:promptWord>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Dog">
+  <rdfs:subClassOf rdf:resource="#Quadruped"/>
+  <so:promptWord>dog</so:promptWord>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Cat">
+  <rdfs:subClassOf rdf:resource="#Quadruped"/>
+  <so:promptWord>cat</so:promptWord>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Horse">
+  <rdfs:subClassOf rdf:resource="#Quadruped"/>
+  <so:promptWord>horse</so:promptWord>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Cow">
+  <rdfs:subClassOf rdf:resource="#Quadruped"/>
+  <so:promptWord>cow</so:promptWord>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Sheep">
+  <rdfs:subClassOf rdf:resource="#Quadruped"/>
+  <so:promptWord>sheep</so:promptWord>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Car">
+  <so:promptWord>car</so:promptWord>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Aeroplane">
+  <so:promptWord>aeroplane</so:promptWord>
+</rdf:Description>
+
+<rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Bicycle">
+  <so:promptWord>bicycle</so:promptWord>
+</rdf:Description>
+
+
+<!-- Part types: the queried ones are pairwise disjoint, a part has one type -->
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Head"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Ear"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Eye"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Torso"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Leg"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Tail"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Nose"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Wheel"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Door"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Mirror"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Headlight"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Window"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Artifact_Wing"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Body"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Engine"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Stern"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Handlebar"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Saddle"/>
+    <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Chain_Wheel"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+<!-- Parts of a quadruped: the template shared by dog, cat, horse, cow and sheep -->
+
+<owl:Class rdf:about="#QuadrupedHead">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Head"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="#Quadruped"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>head</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#QuadrupedEar">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Ear"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="#Quadruped"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>ear</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#QuadrupedEye">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Eye"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="#Quadruped"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>eye</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#QuadrupedTorso">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Torso"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="#Quadruped"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.15</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.85</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>torso</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#QuadrupedLeg">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Leg"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="#Quadruped"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>leg</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#QuadrupedTail">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Tail"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="#Quadruped"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.3</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.95</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>tail</so:promptWord>
+</owl:Class>
+
+
+<!-- Part of a dog only -->
+
+<owl:Class rdf:about="#DogNose">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Nose"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Dog"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.05</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.5</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>nose</so:promptWord>
+</owl:Class>
+
+
+<!-- Parts of a car -->
+
+<owl:Class rdf:about="#CarWheel">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Wheel"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Car"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.55</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>wheel</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#CarDoor">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Door"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Car"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.3</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.9</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>door</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#CarMirror">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Mirror"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Car"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.25</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.6</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>mirror</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#CarHeadlight">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Headlight"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Car"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.4</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.85</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>headlight</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#CarWindow">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Window"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Car"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalStart"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.05</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#layoutIntervalEnd"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.55</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <so:promptWord>windshield</so:promptWord>
+</owl:Class>
+
+
+<!-- Parts of an aeroplane (no layout interval is stated) -->
+
+<owl:Class rdf:about="#AeroplaneWheel">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Wheel"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Aeroplane"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <so:promptWord>wheel</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#AeroplaneWing">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Artifact_Wing"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Aeroplane"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <so:promptWord>wing</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#AeroplaneBody">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Body"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Aeroplane"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <so:promptWord>body</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#AeroplaneEngine">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Engine"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Aeroplane"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <so:promptWord>engine</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#AeroplaneStern">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Stern"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Aeroplane"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <so:promptWord>stern</so:promptWord>
+</owl:Class>
+
+
+<!-- Parts of a bicycle (no layout interval is stated) -->
+
+<owl:Class rdf:about="#BicycleWheel">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Wheel"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Bicycle"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <so:promptWord>wheel</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#BicycleHandlebar">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Handlebar"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Bicycle"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <so:promptWord>handlebar</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#BicycleSaddle">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Saddle"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Bicycle"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <so:promptWord>saddle</so:promptWord>
+</owl:Class>
+
+<owl:Class rdf:about="#BicycleChainWheel">
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Chain_Wheel"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#isPartOf"/>
+          <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/donadello/ontologies/2015/11/pascalPartOntology#Bicycle"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+  <so:promptWord>chainwheel</so:promptWord>
+</owl:Class>
+
+</rdf:RDF>
